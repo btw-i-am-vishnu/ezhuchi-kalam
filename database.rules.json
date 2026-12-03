@@ -1,0 +1,69 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && ((!data.exists() && newData.child('role').val() === 'citizen') || (data.exists() && newData.child('role').val() === data.child('role').val() && (!data.child('reporterRef').exists() || newData.child('reporterRef').val() === data.child('reporterRef').val())))",
+        ".validate": "newData.hasChildren(['role', 'reporterRef', 'createdAt'])",
+        "role": { ".validate": "newData.val() === 'citizen' || newData.val() === 'admin'" },
+        "reporterRef": { ".validate": "newData.isString() && newData.val().length < 80" },
+        "createdAt": { ".validate": "newData.isNumber()" },
+        "department": { ".validate": "newData.isString()" }
+      }
+    },
+    "complaints": {
+      ".read": "auth != null",
+      "$id": {
+        ".write": "auth != null && ((root.child('users').child(auth.uid).child('role').val() === 'admin' && data.exists() && data.child('status').val() !== 'Resolved') || (!data.exists() && root.child('users').child(auth.uid).child('role').val() === 'citizen' && newData.child('reporterRef').val() === root.child('users').child(auth.uid).child('reporterRef').val() && newData.child('status').val() === 'Submitted' && newData.child('upvotes').val() === 1 && newData.child('upvoteBase').val() === 1))",
+        ".validate": "newData.hasChildren(['title', 'description', 'category', 'priority', 'status', 'latitude', 'longitude', 'reporterRef', 'upvotes', 'createdAt', 'statusTimestamps', 'hasBeforeImage', 'hasAfterImage', 'remarks']) && (newData.child('status').val() === 'Submitted' || newData.child('status').val() === 'Assigned' || newData.child('status').val() === 'In Progress' || newData.child('status').val() === 'Resolved')",
+        "title": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120" },
+        "description": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 4000" },
+        "category": { ".validate": "newData.val() === 'Road' || newData.val() === 'Water' || newData.val() === 'Electricity' || newData.val() === 'Garbage' || newData.val() === 'Other'" },
+        "priority": { ".validate": "newData.val() === 'High' || newData.val() === 'Medium' || newData.val() === 'Low'" },
+        "latitude": { ".validate": "newData.isNumber() && newData.val() >= -90 && newData.val() <= 90" },
+        "longitude": { ".validate": "newData.isNumber() && newData.val() >= -180 && newData.val() <= 180" },
+        "reporterRef": { ".validate": "newData.isString() && newData.val().length < 80" },
+        "upvotes": { ".validate": "newData.isNumber() && newData.val() >= 1" },
+        "upvoteBase": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+        "votes": {
+          "$voterRef": {
+            ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'citizen' || root.child('users').child(auth.uid).child('role').val() === 'admin') && root.child('users').child(auth.uid).child('reporterRef').val() === $voterRef && !data.exists() && newData.val() === true && root.child('complaints').child($id).exists() && root.child('complaints').child($id).child('status').val() !== 'Resolved' && !($voterRef === root.child('complaints').child($id).child('reporterRef').val())",
+            ".validate": "newData.val() === true"
+          }
+        },
+        "createdAt": { ".validate": "newData.isNumber()" },
+        "statusTimestamps": { ".validate": "newData.hasChildren(['submittedAt'])" },
+        "hasBeforeImage": { ".validate": "newData.isBoolean()" },
+        "hasAfterImage": { ".validate": "newData.isBoolean()" },
+        "remarks": { ".validate": "newData.isString() && newData.val().length <= 2000" },
+        "updatedAt": { ".validate": "newData.isNumber()" },
+        "photoReviewStatus": {
+          ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin'",
+          ".validate": "newData.val() === 'Not provided' || newData.val() === 'Pending review' || newData.val() === 'Suspicious' || newData.val() === 'Verified'"
+        },
+        "photoReviewNote": {
+          ".validate": "newData.isString() && newData.val().length <= 300"
+        },
+        "photoReviewedAt": {
+          ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin'",
+          ".validate": "newData.isNumber()"
+        }
+      }
+    },
+    "complaintEvidence": {
+      "$id": {
+        ".read": "auth != null",
+        "before": {
+          ".write": "auth != null && root.child('complaints').child($id).child('reporterRef').val() === root.child('users').child(auth.uid).child('reporterRef').val()",
+          ".validate": "newData.isString() && newData.val().length <= 350000"
+        },
+        "after": {
+          ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin' && root.child('complaints').child($id).child('status').val() !== 'Resolved'",
+          ".validate": "newData.isString() && newData.val().length <= 350000"
+        }
+      }
+    }
+  }
+}

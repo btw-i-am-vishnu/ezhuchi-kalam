@@ -1,0 +1,32 @@
+name: smart_public_complaints
+description: Smart Public Complaint Management for NIRAL Hackathon N-SG-12.
+publish_to: none
+version: 1.0.0+1
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  firebase_core: ^3.15.2
+  firebase_auth: ^5.7.0
+  firebase_database: ^11.3.10
+  google_sign_in: ^6.3.0
+  camera: ^0.11.2
+  geolocator: ^14.0.2
+  flutter_map: ^8.2.1
+  latlong2: ^0.9.1
+  image: ^4.5.4
+  intl: ^0.20.2
+  uuid: ^4.5.1
+  shared_preferences: ^2.5.3
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/ezhuchi_kalam_logo.png

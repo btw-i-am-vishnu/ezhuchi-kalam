@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="EZHUCHI KALAM — a citizen-first public complaint and resolution platform.">
+  <title>EZHUCHI KALAM — Project Showcase</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #101010;
+      --muted: #696969;
+      --paper: #fff;
+      --canvas: #f1f1f2;
+      --line: #e2e2e4;
+      --soft: #e8e8e9;
+      --radius: 28px;
+      --shadow: 0 24px 70px rgba(0,0,0,.10);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--canvas); color: var(--ink); }
+    button { font: inherit; }
+    .deck { position: relative; width: 100%; height: 100dvh; isolation: isolate; }
+    .deck::before, .deck::after { content: ""; position: fixed; z-index: -1; border-radius: 50%; filter: blur(2px); pointer-events: none; }
+    .deck::before { width: 48vw; height: 48vw; left: -25vw; top: -25vw; background: radial-gradient(circle, #fff 0, rgba(255,255,255,0) 72%); }
+    .deck::after { width: 48vw; height: 48vw; right: -24vw; bottom: -28vw; background: radial-gradient(circle, #dedee0 0, rgba(222,222,224,0) 72%); }
+    .slide { position: absolute; inset: 0; padding: clamp(26px, 5.2vw, 78px) clamp(24px, 7.4vw, 112px) 116px; display: grid; align-items: center; opacity: 0; visibility: hidden; transform: translateX(42px) scale(.985); transition: opacity .55s ease, transform .65s cubic-bezier(.2,.75,.25,1), visibility .55s; overflow: auto; }
+    .slide.active { opacity: 1; visibility: visible; transform: none; }
+    .slide-inner { width: min(1320px, 100%); margin: auto; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; display: block; width: 22px; height: 2px; background: var(--ink); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 930px; margin: 24px 0; font-size: clamp(48px, 8.6vw, 124px); line-height: .92; letter-spacing: -.085em; font-weight: 850; }
+    h2 { max-width: 900px; margin: 18px 0 22px; font-size: clamp(38px, 6vw, 76px); line-height: .98; letter-spacing: -.065em; }
+    h3 { margin: 0 0 10px; font-size: clamp(18px, 2vw, 24px); letter-spacing: -.035em; }
+    p { color: var(--muted); font-size: clamp(15px, 1.55vw, 19px); line-height: 1.65; }
+    .lead { max-width: 650px; font-size: clamp(18px, 2vw, 25px); line-height: 1.5; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(280px,.85fr); align-items: center; gap: clamp(30px, 6vw, 100px); }
+    .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 42px; font-size: 13px; font-weight: 800; letter-spacing: .14em; }
+    .brand img { width: 46px; height: 46px; border-radius: 14px; object-fit: cover; mix-blend-mode: multiply; }
+    .hero h1 span { display: block; color: #777; }
+    .hero-note { display: flex; align-items: center; gap: 12px; margin-top: 34px; color: var(--muted); font-size: 13px; font-weight: 700; }
+    .hero-note b { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid #c9c9cb; border-radius: 50%; color: var(--ink); }
+    .problem-name { margin: 16px 0 -8px; font-size: clamp(16px, 1.7vw, 21px); font-weight: 800; letter-spacing: -.025em; }
+    .hero-art { position: relative; min-height: 500px; display: grid; place-items: center; }
+    .glow { position: absolute; width: min(34vw, 460px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #fff 0, #e7e7e9 55%, transparent 72%); animation: breathe 5s ease-in-out infinite; }
+    .phone { position: relative; z-index: 1; width: min(280px, 72vw); padding: 10px; border: 1px solid #d9d9dc; border-radius: 38px; background: #fafafa; box-shadow: 0 35px 70px rgba(0,0,0,.18); transform: rotate(5deg); animation: float 5.8s ease-in-out infinite; }
+    .phone-screen { min-height: 480px; overflow: hidden; padding: 20px 16px; border-radius: 29px; background: linear-gradient(160deg, #f6f6f7, #e8e8e9); }
+    .phone-status { display: flex; justify-content: space-between; margin-bottom: 28px; font-size: 9px; font-weight: 800; }
+    .phone-title { margin-bottom: 5px; font-size: 22px; font-weight: 850; letter-spacing: -.06em; }
+    .phone-sub { margin-bottom: 18px; color: #666; font-size: 10px; }
+    .mini-map { position: relative; height: 138px; overflow: hidden; margin: 16px 0; border-radius: 18px; background-color: #d8d8da; background-image: linear-gradient(25deg, transparent 46%, #fff 47%, #fff 50%, transparent 51%), linear-gradient(130deg, transparent 40%, #f4f4f4 41%, #f4f4f4 44%, transparent 45%), linear-gradient(90deg, transparent 47%, #b7b7ba 48%, #b7b7ba 50%, transparent 51%); background-size: 80px 80px, 90px 90px, 60px 60px; }
+    .pin { position: absolute; left: 53%; top: 45%; width: 25px; height: 25px; display: grid; place-items: center; border: 5px solid white; border-radius: 50% 50% 50% 0; background: #111; transform: rotate(-45deg); box-shadow: 0 4px 10px #777; }
+    .pin::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #fff; }
+    .mini-ticket { padding: 13px; border: 1px solid #e1e1e3; border-radius: 16px; background: white; box-shadow: 0 7px 20px rgba(0,0,0,.05); }
+    .mini-ticket strong { display: block; margin-bottom: 5px; font-size: 12px; }
+    .mini-ticket small { color: #777; font-size: 9px; }
+    .mini-row { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+    .pill { padding: 6px 9px; border-radius: 20px; background: #ededee; color: #202020; font-size: 8px; font-weight: 800; text-transform: uppercase; }
+    .vote { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #111; color: white; font-weight: 800; }
+    .layout-two { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: clamp(30px, 7vw, 110px); }
+    .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .stat-card, .feature-card, .panel { border: 1px solid rgba(0,0,0,.07); border-radius: 23px; background: rgba(255,255,255,.82); box-shadow: 0 12px 35px rgba(0,0,0,.05); }
+    .stat-card { min-height: 175px; padding: clamp(18px, 2.3vw, 30px); display: flex; flex-direction: column; justify-content: space-between; }
+    .stat-card .num { font-size: clamp(38px, 5vw, 64px); line-height: 1; font-weight: 850; letter-spacing: -.07em; }
+    .stat-card .label { color: #555; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .quote-card { padding: clamp(24px, 4vw, 48px); border-radius: var(--radius); background: #111; color: white; box-shadow: var(--shadow); }
+    .quote-card p { margin: 0; color: #d0d0d0; font-size: clamp(20px, 2.6vw, 33px); line-height: 1.35; letter-spacing: -.035em; }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 42px; position: relative; }
+    .steps::before { content: ""; position: absolute; z-index: -1; top: 31px; left: 8%; right: 8%; height: 2px; background: #c7c7c9; }
+    .step { padding: 0 8px; text-align: center; }
+    .step-n { width: 62px; height: 62px; display: grid; place-items: center; margin: 0 auto 18px; border: 1px solid #cacacc; border-radius: 50%; background: #fff; font-size: 18px; font-weight: 850; box-shadow: 0 6px 16px rgba(0,0,0,.06); }
+    .step h3 { font-size: clamp(15px, 1.7vw, 21px); }
+    .step p { max-width: 210px; margin: 0 auto; font-size: 13px; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 28px; }
+    .feature-card { padding: clamp(18px, 2.3vw, 28px); min-height: 205px; transition: transform .25s, box-shadow .25s; }
+    .feature-card:hover { transform: translateY(-5px); box-shadow: 0 18px 35px rgba(0,0,0,.1); }
+    .feature-icon { width: 42px; height: 42px; display: grid; place-items: center; margin-bottom: 25px; border-radius: 14px; background: #111; color: white; font-size: 19px; }
+    .feature-card p { margin-bottom: 0; font-size: 14px; }
+    .map-layout { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 5vw; }
+    .map-demo { position: relative; min-height: 400px; overflow: hidden; border: 10px solid white; border-radius: 30px; background: #dcdcdf; box-shadow: var(--shadow); background-image: linear-gradient(30deg, transparent 47%, white 48%, white 51%, transparent 52%), linear-gradient(115deg, transparent 38%, #fff 39%, #fff 42%, transparent 43%), linear-gradient(165deg, transparent 67%, #bababc 68%, #bababc 71%, transparent 72%), linear-gradient(90deg, transparent 20%, #c7c7c9 21%, #c7c7c9 23%, transparent 24%); background-size: 160px 140px, 170px 190px, 210px 160px, 110px 120px; }
+    .map-label { position: absolute; padding: 8px 12px; border-radius: 20px; background: #111; color: white; font-size: 11px; font-weight: 700; box-shadow: 0 6px 20px rgba(0,0,0,.18); animation: bob 3s ease-in-out infinite; }
+    .map-label.one { left: 12%; top: 22%; }
+    .map-label.two { right: 12%; top: 48%; animation-delay: .7s; }
+    .map-label.three { left: 32%; bottom: 16%; animation-delay: 1.3s; }
+    .admin-window { overflow: hidden; border: 1px solid #d9d9dc; border-radius: 22px; background: #f7f7f8; box-shadow: var(--shadow); }
+    .window-bar { height: 40px; display: flex; align-items: center; gap: 6px; padding: 0 14px; border-bottom: 1px solid #e5e5e7; background: white; }
+    .window-bar i { width: 7px; height: 7px; border-radius: 50%; background: #aaa; }
+    .window-body { padding: 18px; }
+    .window-heading { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; font-weight:800; }
+    .metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:12px; }
+    .metric { padding:12px 8px; border-radius:13px; background:white; border:1px solid #e7e7e8; }
+    .metric b { display:block; font-size:22px; }
+    .metric span { color:#777; font-size:9px; text-transform:uppercase; }
+    .ticket-row { display:grid; grid-template-columns:1.2fr .7fr .7fr .6fr; align-items:center; gap:10px; padding:13px 10px; border-bottom:1px solid #ececee; background:white; font-size:11px; }
+    .ticket-row.head { color:#777; font-size:9px; font-weight:800; text-transform:uppercase; background:#f4f4f5; }
+    .ticket-state { justify-self:start; padding:5px 8px; border-radius:20px; background:#e7e7e8; font-size:9px; font-weight:800; }
+    .trust-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+    .trust-item { display:flex; gap:16px; align-items:flex-start; padding:20px; border-radius:20px; background:white; border:1px solid var(--line); }
+    .trust-check { flex:0 0 30px; width:30px; height:30px; display:grid; place-items:center; border-radius:50%; background:#111; color:white; font-weight:900; }
+    .trust-item p { margin:0; font-size:14px; }
+    .stack { display:flex; flex-wrap:wrap; gap:10px; margin:28px 0; }
+    .stack span { padding:10px 15px; border:1px solid #d4d4d6; border-radius:30px; background:#fff; color:var(--ink); font-size:13px; font-weight:750; }
+    .closing { padding: clamp(28px, 5vw, 64px); border-radius: 34px; background: #111; color: white; text-align: center; box-shadow: var(--shadow); }
+    .closing h2 { margin-left:auto; margin-right:auto; }
+    .closing p { max-width:600px; margin:0 auto; color:#d0d0d0; }
+    .closing .brand { justify-content:center; margin:0 0 26px; }
+    .closing .brand img { filter: invert(1); mix-blend-mode: screen; }
+    .team-heading { margin: 30px 0 12px; color: #bdbdbf; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .team-list { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin:0 auto 22px; }
+    .team-list span { padding:9px 13px; border:1px solid #4c4c4e; border-radius:30px; background:#202022; color:#fff; font-size:12px; font-weight:750; }
+    .deck-controls { position: fixed; z-index: 10; left: 0; right: 0; bottom: 0; min-height: 78px; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px clamp(18px, 4vw, 56px); border-top:1px solid rgba(0,0,0,.07); background:rgba(250,250,251,.86); backdrop-filter:blur(18px); }
+    .control-left, .control-right, .dots { display:flex; align-items:center; gap:10px; }
+    .control-brand { display:flex; align-items:center; gap:9px; min-width:160px; font-size:11px; font-weight:850; letter-spacing:.08em; }
+    .control-brand img { width:27px; height:27px; border-radius:8px; object-fit:cover; mix-blend-mode:multiply; }
+    .control-button { width:42px; height:42px; display:grid; place-items:center; border:1px solid #d9d9db; border-radius:50%; background:white; color:#111; cursor:pointer; transition:transform .2s,background .2s; }
+    .control-button:hover { transform:scale(1.06); background:#ededee; }
+    .control-button:disabled { opacity:.35; cursor:not-allowed; }
+    .dots { gap:6px; }
+    .dot { width:7px; height:7px; padding:0; border:0; border-radius:20px; background:#c7c7c9; cursor:pointer; transition:width .25s,background .25s; }
+    .dot.active { width:24px; background:#111; }
+    .counter { min-width:48px; color:#666; font-size:12px; font-weight:800; font-variant-numeric:tabular-nums; }
+    .progress { position:fixed; z-index:12; left:0; right:0; bottom:78px; height:3px; background:#dedee0; }
+    .progress span { display:block; width:0; height:100%; background:#111; transition:width .45s ease; }
+    .hint { position:fixed; right:28px; top:24px; z-index:5; color:#777; font-size:10px; font-weight:750; letter-spacing:.08em; text-transform:uppercase; }
+    .reveal { opacity:0; transform:translateY(18px); transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.25,1); }
+    .active .reveal { opacity:1; transform:none; }
+    .active .reveal.delay-1 { transition-delay:.12s; }
+    .active .reveal.delay-2 { transition-delay:.24s; }
+    .active .reveal.delay-3 { transition-delay:.36s; }
+    @keyframes float { 0%,100%{transform:translateY(0) rotate(5deg)} 50%{transform:translateY(-15px) rotate(2deg)} }
+    @keyframes breathe { 0%,100%{transform:scale(.96);opacity:.75} 50%{transform:scale(1.04);opacity:1} }
+    @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+    @media (max-width: 760px) {
+      .slide { padding: 36px 22px 100px; align-items: start; }
+      .slide-inner { margin: auto 0; }
+      .hero-grid, .layout-two, .map-layout { grid-template-columns:1fr; gap:20px; }
+      .hero h1 { font-size:clamp(54px,15vw,86px); }
+      .hero-art { min-height:350px; }
+      .phone { width:220px; }
+      .phone-screen { min-height:360px; }
+      .mini-map { height:100px; }
+      .layout-two { align-items:start; }
+      .stat-card { min-height:130px; }
+      .steps { grid-template-columns:repeat(2,1fr); row-gap:25px; }
+      .steps::before { display:none; }
+      .feature-grid { grid-template-columns:1fr; gap:10px; }
+      .feature-card { min-height:0; padding:18px; display:grid; grid-template-columns:42px 1fr; column-gap:14px; align-items:center; }
+      .feature-icon { grid-row:span 2; margin:0; }
+      .feature-card h3 { margin:0 0 4px; }
+      .feature-card p { font-size:12px; }
+      .map-demo { min-height:260px; }
+      .trust-grid { grid-template-columns:1fr; gap:9px; }
+      .trust-item { padding:14px; }
+      .metrics { grid-template-columns:repeat(2,1fr); }
+      .ticket-row { grid-template-columns:1.1fr .9fr .8fr; }
+      .ticket-row > :last-child { display:none; }
+      .window-body { padding:10px; }
+      .deck-controls { min-height:68px; padding:10px 14px; }
+      .progress { bottom:68px; }
+      .control-brand { min-width:0; font-size:0; }
+      .control-brand img { width:28px; height:28px; }
+      .dots { gap:4px; }
+      .dot { width:5px; height:5px; }
+      .dot.active { width:17px; }
+      .control-button { width:38px; height:38px; }
+      .hint { display:none; }
+    }
+    @media (max-width: 420px) {
+      .slide { padding-left:18px; padding-right:18px; }
+      .hero-art { min-height:320px; }
+      .stat-grid { gap:8px; }
+      .stat-card { padding:15px; }
+      .stat-card .label { font-size:10px; }
+      .step { padding:0 3px; }
+      .step p { font-size:11px; }
+      .control-right { gap:5px; }
+      .counter { min-width:40px; font-size:10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck" aria-label="EZHUCHI KALAM project presentation">
+    <div class="hint">Use ← → or swipe to navigate</div>
+
+    <section class="slide hero active" aria-label="Opening slide">
+      <div class="slide-inner hero-grid">
+        <div>
+          <div class="brand reveal"><img src="../assets/images/ezhuchi_kalam_logo.png" alt=""><span>EZHUCHI KALAM</span></div>
+          <div class="eyebrow reveal delay-1">NIRAL Hackathon · N-SG-12</div>
+          <p class="problem-name reveal delay-1">Smart Public Complaint Management</p>
+          <h1 class="reveal delay-1">A better way to <span>raise an issue.</span></h1>
+          <p class="lead reveal delay-2">A citizen-first public complaint platform that connects a real-world issue to a visible path toward resolution.</p>
+          <div class="hero-note reveal delay-3"><b>↓</b> A short look at the product and its workflow</div>
+        </div>
+        <div class="hero-art reveal delay-2" aria-hidden="true">
+          <div class="glow"></div>
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="phone-status"><span>9:41</span><span>●●● ◖</span></div>
+              <div class="phone-title">Community feed</div>
+              <div class="phone-sub">Local issues. Shared visibility.</div>
+              <div class="mini-map"><span class="pin"></span></div>
+              <div class="mini-ticket">
+                <strong>Road damage near Main Street</strong>
+                <small>Pin location · AI category: Road</small>
+                <div class="mini-row"><span class="pill">Submitted</span><span class="vote">↑</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="The challenge">
+      <div class="slide-inner layout-two">
+        <div>
+          <div class="eyebrow reveal">The challenge</div>
+          <h2 class="reveal delay-1">Small civic issues can be hard to track.</h2>
+          <p class="lead reveal delay-2">A pothole, broken streetlight, leak, or garbage point needs a clear report, a useful location, and a way for people to see what happens next.</p>
+        </div>
+        <div class="stat-grid reveal delay-2">
+          <article class="stat-card"><span class="label">Report</span><span class="num">01</span><span class="label">Describe the issue</span></article>
+          <article class="stat-card"><span class="label">Locate</span><span class="num">02</span><span class="label">Pin it on the map</span></article>
+          <article class="stat-card"><span class="label">Track</span><span class="num">03</span><span class="label">Follow status stages</span></article>
+          <article class="stat-card"><span class="label">Resolve</span><span class="num">04</span><span class="label">Show the outcome</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Citizen journey">
+      <div class="slide-inner">
+        <div class="eyebrow reveal">Citizen journey</div>
+        <h2 class="reveal delay-1">From a live capture to a clear status.</h2>
+        <p class="lead reveal delay-2">The reporting flow keeps the key details together, then tracks progress through four simple stages.</p>
+        <div class="steps reveal delay-3">
+          <article class="step"><div class="step-n">01</div><h3>Capture</h3><p>Take a live photo in the app with location and time watermark.</p></article>
+          <article class="step"><div class="step-n">02</div><h3>Categorize</h3><p>Get an offline category and priority suggestion from the report text.</p></article>
+          <article class="step"><div class="step-n">03</div><h3>Follow</h3><p>See Submitted, Assigned, In Progress, and Resolved updates.</p></article>
+          <article class="step"><div class="step-n">04</div><h3>Compare</h3><p>Review before and after evidence when the report is resolved.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Smart reporting">
+      <div class="slide-inner">
+        <div class="eyebrow reveal">Smart reporting</div>
+        <h2 class="reveal delay-1">Useful context, without extra steps.</h2>
+        <div class="feature-grid reveal delay-2">
+          <article class="feature-card"><div class="feature-icon">◎</div><h3>Live camera</h3><p>Capture evidence inside the app. No gallery photo selection in the complaint flow.</p></article>
+          <article class="feature-card"><div class="feature-icon">⌖</div><h3>Location pin</h3><p>Use device GPS or choose the exact point on an OpenStreetMap view.</p></article>
+          <article class="feature-card"><div class="feature-icon">✳</div><h3>Offline classifier</h3><p>Rule-based keywords suggest Road, Water, Electricity, Garbage, or Other and a priority.</p></article>
+          <article class="feature-card"><div class="feature-icon">↗</div><h3>Nearby duplicate check</h3><p>Find a same-category report nearby and offer an upvote instead of another ticket.</p></article>
+          <article class="feature-card"><div class="feature-icon">◷</div><h3>Photo screening</h3><p>Basic low-resolution and near-blank checks can flag a photo for human review.</p></article>
+          <article class="feature-card"><div class="feature-icon">⌁</div><h3>Evidence watermark</h3><p>Captured image bytes include coordinates and capture date/time before they are saved.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Community feed and map">
+      <div class="slide-inner map-layout">
+        <div>
+          <div class="eyebrow reveal">Community view</div>
+          <h2 class="reveal delay-1">Make nearby issues easier to notice.</h2>
+          <p class="lead reveal delay-2">A filterable feed and map help citizens see reports around them. One account can upvote a report once, adding support to an existing issue.</p>
+          <div class="stack reveal delay-3"><span>Category filters</span><span>Map markers</span><span>One vote per account</span><span>Duplicate prompt</span></div>
+        </div>
+        <div class="map-demo reveal delay-2" aria-label="Illustrative monochrome map with report markers">
+          <span class="map-label" style="left:12px;bottom:12px;top:auto;right:auto;animation:none;background:rgba(255,255,255,.9);color:#555;box-shadow:none">Illustrative map view</span>
+          <span class="map-label one">Road · 8 votes</span>
+          <span class="map-label two">Water · In progress</span>
+          <span class="map-label three">Garbage · Submitted</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Admin command center">
+      <div class="slide-inner layout-two">
+        <div>
+          <div class="eyebrow reveal">Admin command center</div>
+          <h2 class="reveal delay-1">A focused queue for action.</h2>
+          <p class="lead reveal delay-2">Admins choose a category, filter by status or priority, review evidence and remarks, then update the ticket. Resolved tickets lock against further status edits.</p>
+          <div class="stack reveal delay-3"><span>Category-first</span><span>Tap-to-filter counts</span><span>Officer remarks</span><span>Live after photo</span></div>
+        </div>
+        <div class="admin-window reveal delay-2" aria-label="Illustrative admin dashboard">
+          <div class="window-bar"><i></i><i></i><i></i></div>
+          <div class="window-body">
+            <div class="window-heading"><span>Admin · Road reports · sample view</span><span>•••</span></div>
+            <div class="metrics"><div class="metric"><b>12</b><span>Active</span></div><div class="metric"><b>3</b><span>High priority</span></div><div class="metric"><b>4</b><span>In progress</span></div><div class="metric"><b>8</b><span>Resolved</span></div></div>
+            <div class="ticket-row head"><span>Ticket</span><span>Priority</span><span>Status</span><span>Votes</span></div>
+            <div class="ticket-row"><b>Road surface damage</b><span>High</span><span class="ticket-state">Submitted</span><span>8</span></div>
+            <div class="ticket-row"><b>Open drain cover</b><span>Medium</span><span class="ticket-state">Assigned</span><span>4</span></div>
+            <div class="ticket-row"><b>Street repair</b><span>Low</span><span class="ticket-state">Resolved</span><span>6</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Privacy and trust">
+      <div class="slide-inner layout-two">
+        <div>
+          <div class="eyebrow reveal">Trust by design</div>
+          <h2 class="reveal delay-1">Keep the focus on the issue.</h2>
+          <p class="lead reveal delay-2">Public complaint views show the ticket and its progress, while account details stay out of the feed and admin queue.</p>
+        </div>
+        <div class="trust-grid reveal delay-2">
+          <article class="trust-item"><span class="trust-check">✓</span><p><b>Role-based routes</b><br>Citizen and admin views are determined from the signed-in account role.</p></article>
+          <article class="trust-item"><span class="trust-check">✓</span><p><b>Anonymous reporter reference</b><br>Complaint records use an opaque reporter token instead of name or email.</p></article>
+          <article class="trust-item"><span class="trust-check">✓</span><p><b>Private user nodes</b><br>Realtime Database rules restrict profile reads and writes to the owner.</p></article>
+          <article class="trust-item"><span class="trust-check">✓</span><p><b>Human photo review</b><br>Photo flags are review signals, not proof; an admin can verify or mark suspicious.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Technology and close">
+      <div class="slide-inner">
+        <div class="closing reveal">
+          <div class="brand"><img src="../assets/images/ezhuchi_kalam_logo.png" alt=""><span>EZHUCHI KALAM</span></div>
+          <div class="eyebrow" style="justify-content:center;color:#c7c7c9">Problem Statement</div>
+          <h2>Smart Public Complaint<br>Management</h2>
+          <p style="margin-top:-8px">Report clearly. Respond visibly.</p>
+          <p>EZHUCHI KALAM brings citizen reporting, shared visibility, and accountable progress into one mobile experience.</p>
+          <div class="stack" style="justify-content:center"><span>Flutter · Dart</span><span>Firebase Auth</span><span>Realtime Database</span><span>OpenStreetMap</span><span>Camera · GPS</span></div>
+          <div class="team-heading">Team</div>
+          <div class="team-list"><span>MITHRESH M</span><span>VISHNU M</span><span>NAVEEN S</span><span>SABARISH S</span></div>
+          <p style="font-size:12px">NIRAL Hackathon · Problem N-SG-12</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="progress" aria-hidden="true"><span id="progressFill"></span></div>
+    <nav class="deck-controls" aria-label="Presentation controls">
+      <div class="control-left"><div class="control-brand"><img src="../assets/images/ezhuchi_kalam_logo.png" alt=""><span>EZHUCHI KALAM</span></div><span class="counter" id="counter">01 / 08</span></div>
+      <div class="dots" id="dots" aria-label="Go to slide"></div>
+      <div class="control-right">
+        <button class="control-button" id="prev" type="button" aria-label="Previous slide">←</button>
+        <button class="control-button" id="next" type="button" aria-label="Next slide">→</button>
+        <button class="control-button" id="fullscreen" type="button" aria-label="Toggle full screen">⛶</button>
+      </div>
+    </nav>
+  </main>
+  <script>
+    (() => {
+      const slides = [...document.querySelectorAll('.slide')];
+      const dots = document.getElementById('dots');
+      const counter = document.getElementById('counter');
+      const progress = document.getElementById('progressFill');
+      const prev = document.getElementById('prev');
+      const next = document.getElementById('next');
+      let current = 0;
+      let touchStartX = null;
+
+      slides.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.className = 'dot';
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+        dot.addEventListener('click', () => show(i));
+        dots.append(dot);
+      });
+      const dotNodes = [...dots.children];
+
+      function show(index) {
+        current = Math.max(0, Math.min(slides.length - 1, index));
+        slides.forEach((slide, i) => {
+          slide.classList.toggle('active', i === current);
+          slide.setAttribute('aria-hidden', String(i !== current));
+        });
+        dotNodes.forEach((dot, i) => dot.classList.toggle('active', i === current));
+        counter.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+        progress.style.width = `${((current + 1) / slides.length) * 100}%`;
+        prev.disabled = current === 0;
+        next.disabled = current === slides.length - 1;
+      }
+      prev.addEventListener('click', () => show(current - 1));
+      next.addEventListener('click', () => show(current + 1));
+      document.getElementById('fullscreen').addEventListener('click', async () => {
+        try {
+          if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+          else await document.exitFullscreen();
+        } catch (_) { /* Fullscreen may be unavailable in embedded browsers. */ }
+      });
+      window.addEventListener('keydown', event => {
+        if (['ArrowRight', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); show(current + 1); }
+        if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); show(current - 1); }
+        if (event.key === 'Home') show(0);
+        if (event.key === 'End') show(slides.length - 1);
+      });
+      document.addEventListener('touchstart', event => { touchStartX = event.changedTouches[0].screenX; }, { passive: true });
+      document.addEventListener('touchend', event => {
+        if (touchStartX === null) return;
+        const delta = event.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(delta) > 55) show(current + (delta < 0 ? 1 : -1));
+        touchStartX = null;
+      }, { passive: true });
+      show(0);
+    })();
+  </script>
+</body>
+</html>

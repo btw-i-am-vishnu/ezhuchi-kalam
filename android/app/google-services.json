@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "51154876048",
+    "firebase_url": "https://ezhuchi-kalam-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "ezhuchi-kalam",
+    "storage_bucket": "ezhuchi-kalam.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:51154876048:android:0c4d7454f1241cde92ca15",
+        "android_client_info": {
+          "package_name": "org.niral.smart_public_complaints"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCQc7ESdNE4-BWbkgX2XuRMh8K7t2E9ARw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
